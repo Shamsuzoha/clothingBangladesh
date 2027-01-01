@@ -117,7 +117,7 @@ function structuredData(page) {
       description: 'Garment sourcing and production partner in Dhaka for small brands and creators, with orders from 50 pieces per design. Not a factory: orders are made by independently owned, vetted manufacturers in Bangladesh.',
       address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, telephone: PHONE, url: WHATSAPP.url },
-      employee: { '@type': 'Person', '@id': `${URL_BASE}/about/#owner`, name: OWNER, url: `${URL_BASE}/about/`, worksFor: org },
+      employee: { '@type': 'Person', '@id': `${URL_BASE}/about/#owner`, name: OWNER, url: `${URL_BASE}/about/`, sameAs: 'https://shamsuzoha.me/', worksFor: org },
     },
     { '@type': 'WebSite', '@id': `${URL_BASE}/#website`, name: 'Clothing Bangladesh', alternateName: 'clothingbangladesh.com', url: `${URL_BASE}/`, publisher: org, inLanguage: 'en' },
   ];

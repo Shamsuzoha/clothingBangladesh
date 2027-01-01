@@ -22,6 +22,8 @@ Each page starts with its settings between two `---` lines: the title and descri
 
 The sitemap, the breadcrumbs, the contents list on guides and the data Google reads are all made from the pages. Nothing needs to be kept in step by hand.
 
+Your portfolio is the one exception. [Its page about the business](https://shamsuzoha.me/work/clothing-bangladesh/) repeats the 50-piece minimum, the three cities and the steps of an order. If one of them changes here, change it there too.
+
 ## Changing a duty rate
 
 1. Edit the number in `site/data.json`, and set `checked` to today.
