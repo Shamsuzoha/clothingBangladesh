@@ -16,7 +16,11 @@ const WHATSAPP = { url: 'https://wa.me/8801340004420', shown: '+880 1340 004420'
 const PHONE = WHATSAPP.shown.replace(/ /g, '');
 const OWNER = 'Shams Uz Zoha Mohammod';
 const LICENCE = '<a class="nb" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'; // for the borrowed photos
-const SOCIAL = ['https://www.instagram.com/clothingbangladeshbd/', 'https://www.facebook.com/profile.php?id=61595048361001'];
+const SOCIAL = {
+  LinkedIn: 'https://www.linkedin.com/company/clothing-bangladesh/',
+  Instagram: 'https://www.instagram.com/clothingbangladeshbd/',
+  Facebook: 'https://www.facebook.com/profile.php?id=61595048361001',
+};
 
 const NAV = [
   ['/t-shirt-manufacturer-bangladesh/', 'T-shirts'],
@@ -64,7 +68,7 @@ const data = JSON.parse(read('data.json'));
 data.checkedNice = niceDate(data.checked);
 for (const p of Object.values(data.products)) p.usTotal = +(p.us + data.us.extra).toFixed(1);
 const photos = JSON.parse(read('photos.json'));
-const values = { ...data, photos, whatsapp: WHATSAPP, owner: OWNER, licence: LICENCE };
+const values = { ...data, photos, whatsapp: WHATSAPP, social: SOCIAL, owner: OWNER, licence: LICENCE };
 const assets = {};
 
 function fill(html, page) {
@@ -109,7 +113,7 @@ function structuredData(page) {
   const graph = [
     {
       '@type': 'Organization', '@id': org['@id'], name: 'Clothing Bangladesh', url: `${URL_BASE}/`, email: EMAIL, telephone: PHONE,
-      logo: `${URL_BASE}/Favicon/favicon-512.png`, sameAs: SOCIAL,
+      logo: `${URL_BASE}/Favicon/favicon-512.png`, sameAs: Object.values(SOCIAL),
       description: 'Garment sourcing and production partner in Dhaka for small brands and creators, with orders from 50 pieces per design. Not a factory: orders are made by independently owned, vetted manufacturers in Bangladesh.',
       address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, telephone: PHONE, url: WHATSAPP.url },
@@ -208,7 +212,7 @@ ${main}
   <div class="foot-about"><a class="brand" href="/">${BRAND}</a>
     <p>Sourcing, sampling and production for clothing brands and merch drops, through vetted manufacturers in Bangladesh.</p>
     <p><a href="mailto:${EMAIL}">${EMAIL}</a><br>WhatsApp <a class="nb" href="${WHATSAPP.url}">${WHATSAPP.shown}</a><br>Dhaka, Bangladesh</p>
-    <p><a href="${SOCIAL[0]}" rel="me">Instagram</a> &nbsp; <a href="${SOCIAL[1]}" rel="me">Facebook</a></p></div>
+    <p>${Object.entries(SOCIAL).map(([name, url]) => `<a href="${url}" rel="me">${name}</a>`).join(' &nbsp; ')}</p></div>
   ${Object.entries(FOOTER).map(([h, links]) => `<nav aria-label="${h}"><h2>${h}</h2><ul>${links.map(([p, n]) => `<li><a href="${p}">${n}</a></li>`).join('')}</ul></nav>`).join('\n  ')}
   <p class="legal">© ${data.checked.slice(0, 4)} Clothing Bangladesh. We are a sourcing and production partner. We do not own or run factories: every order is made by an independently owned, vetted manufacturer in Bangladesh.</p>
 </div></footer>
