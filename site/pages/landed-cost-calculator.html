@@ -1,0 +1,48 @@
+---
+title: Landed cost calculator: clothing from Bangladesh
+description: Work out what clothes made in Bangladesh cost at your door. Adds freight, import duty, customs fees, VAT or GST for the US, UK, EU, Canada and Australia.
+crumb: Landed cost calculator
+scripts: calc.js
+updated: 2027-01-01
+---
+<section class="band"><div class="wrap">
+  {crumbs}
+  <div class="head"><h1>Landed cost calculator</h1><p class="lede">What clothes made in Bangladesh really cost by the time they reach you: freight, import duty, customs fees and tax. Change the example numbers to yours.</p></div>
+  <form class="calc" id="landed">
+    <div class="form">
+      <div class="full"><label for="c-to">Where are they going?</label><select id="c-to" name="to"></select></div>
+      <div class="full"><label for="c-product">What are they?</label><select id="c-product" name="product"></select></div>
+      <div><label for="c-qty">Pieces</label><input id="c-qty" name="qty" type="number" inputmode="numeric" min="1" step="1" value="500" required></div>
+      <div><label for="c-price">Price per piece, US$</label><input id="c-price" name="price" type="number" inputmode="decimal" min="0" step="0.01" value="4.50" required><p class="help">Before freight (often written FOB)</p></div>
+      <div><label for="c-freight">Freight and insurance, US$</label><input id="c-freight" name="freight" type="number" inputmode="decimal" min="0" step="1" value="600" required><p class="help">For the whole order</p></div>
+      <div><label for="c-sell">Selling price, US$ <span class="opt">(optional)</span></label><input id="c-sell" name="sell" type="number" inputmode="decimal" min="0" step="0.01"><p class="help">Before sales tax or VAT</p></div>
+      <fieldset class="full"><legend>How do they ship?</legend>
+        <label class="choice"><input type="radio" name="mode" value="sea" checked>By sea</label><label class="choice"><input type="radio" name="mode" value="air">By air</label></fieldset>
+      <div class="full" id="c-origin"><label class="choice"><input type="checkbox" name="origin" checked><span>I’ll have valid proof that they were made in Bangladesh. Without it you pay the normal duty rate.</span></label></div>
+    </div>
+    <div class="slip paper" aria-live="polite"><h2 class="slip-title">Your estimate</h2><dl id="c-out"></dl><p class="small" id="c-note"><noscript>The calculator needs JavaScript. The rates it uses are in our import duty guide.</noscript></p></div>
+  </form>
+</div></section>
+
+<section class="band split"><div class="wrap">
+  <div class="head"><h2>How it’s worked out</h2><p>Rates checked {{checkedNice}}. The sources are in our <a href="/guides/import-duty-clothing-from-bangladesh/">import duty guide</a>.</p></div>
+  <dl class="spec">
+    <div><dt>United States</dt><dd>Duty on the price before freight: the normal rate for the garment plus {{us.extra}}% for goods from Bangladesh. Then a merchandise processing fee of {{us.mpf}}%, at least ${{us.mpfMin}} and at most ${{us.mpfMax}} per entry, and a harbour fee of {{us.hmf}}% if it comes by sea. We assume a formal customs entry. State sales tax isn’t included.</dd></div>
+    <div><dt>United Kingdom</dt><dd>{{uk.preference}}% duty with proof of origin, otherwise {{uk.normal}}% of the price plus freight. VAT at {{uk.vat}}% is charged on top of everything. Children’s clothes are usually zero-rated for VAT.</dd></div>
+    <div><dt>European Union</dt><dd>{{eu.preference}}% duty with proof of origin, otherwise {{eu.normal}}% of the price plus freight. VAT is the standard rate of the country you choose.</dd></div>
+    <div><dt>Canada</dt><dd>{{ca.preference}}% duty with proof of origin, otherwise {{ca.normal}}% of the price before freight. GST at {{ca.gst}}% is charged on the price plus duty.</dd></div>
+    <div><dt>Australia</dt><dd>{{au.preference}}% duty with proof of origin, otherwise {{au.normal}}% of the price before freight. GST at {{au.gst}}% is charged on price, freight and duty.</dd></div>
+    <div><dt>Not included</dt><dd>Customs broker, port and delivery charges, samples, and payment or currency fees. Ask your forwarder for those before you order.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band split"><div class="wrap">
+  <h2>Good to know</h2>
+  <div>
+    <details class="faq"><summary>What is landed cost?</summary><p>The full cost of a product once it’s in your hands: the factory price, freight, insurance, import duty, customs fees and any tax you can’t reclaim. It’s the number to compare suppliers with, because a cheaper factory price can still land dearer.</p></details>
+    <details class="faq"><summary>Should I count VAT or GST as a cost?</summary><p>If your business is registered for it, you can normally reclaim import VAT or GST, so leave it out of your product cost. You still have to pay it at the border and wait to get it back. If you aren’t registered, it’s a real cost.</p></details>
+    <details class="faq"><summary>Is this what I’ll pay if I order through you?</summary><p>No. Our quotes already include freight, customs and import duty in one price per piece. This tool is for checking a price, comparing suppliers or planning an order you place yourself.</p></details>
+    <details class="faq"><summary>Could the US rate change this year?</summary><p>Yes. In December 2026 the US proposed raising its extra tariff on goods from Bangladesh from 10% to as much as 18%. Comments close on 5 January 2027. Our <a href="/guides/import-duty-clothing-from-bangladesh/#what-could-change-in-2027">duty guide</a> follows it.</p></details>
+  </div>
+</div></section>
+{{> partials/cta.html}}

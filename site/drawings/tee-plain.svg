@@ -1,0 +1,15 @@
+<svg class="flat" viewBox="60 50 560 530" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g class="flat-line">
+    <path class="fill" d="M268 66C226 80 190 92 160 110L74 232L150 282L190 232V566H490V232L530 282L606 232L520 110C490 92 454 80 412 66C396 104 284 104 268 66Z"/>
+    <path d="M268 66C284 104 396 104 412 66"/>
+    <path d="M254 71C272 126 408 126 426 71"/>
+    <path d="M268 66C300 78 380 78 412 66"/>
+    <path d="M190 232C184 190 178 150 160 110M490 232C496 190 502 150 520 110"/>
+  </g>
+  <g class="flat-stitch">
+    <path d="M190 552H490M190 558H490"/>
+    <path d="M84 219L157 267M80 225L154 274M596 219L523 267M600 225L526 274"/>
+    <path d="M249 73C268 133 412 133 431 73"/>
+  </g>
+  <g class="flat-print"><rect x="250" y="186" width="180" height="210"/></g>
+</svg>

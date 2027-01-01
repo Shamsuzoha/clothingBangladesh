@@ -1,0 +1,12 @@
+<svg class="flat" viewBox="0 40 680 500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g class="flat-line">
+    <path class="fill" d="M176 66C142 78 112 88 88 104L20 206L82 248L114 206V486H366V206L398 248L460 206L392 104C368 88 338 78 304 66C290 98 190 98 176 66Z"/>
+    <path d="M176 66C190 98 290 98 304 66M165 70C180 116 300 116 315 70M176 66C202 76 278 76 304 66M114 206C109 170 104 138 88 104M366 206C371 170 376 138 392 104"/>
+  </g>
+  <g class="flat-stitch"><path d="M114 474H366M114 479H366M29 195L90 236M451 195L390 236"/></g>
+  <g fill="none" stroke-width="2.4">
+    <circle cx="240" cy="240" r="62" stroke="var(--mark)"/><path d="M190 262L222 214L246 248L262 228L292 262Z" fill="var(--panel)" stroke="var(--fg)"/><path d="M178 326H302M194 344H286" stroke="var(--khaki)" stroke-width="7"/>
+  </g>
+  <g class="flat-line"><path class="fill" d="M520 40H660V180H520ZM520 210H660V350H520ZM520 380H660V520H520Z"/><path d="M532 52H648V168H532ZM532 222H648V338H532ZM532 392H648V508H532Z" stroke-width="1"/></g>
+  <g fill="none" stroke-width="2.4"><circle cx="590" cy="110" r="36" stroke="var(--mark)"/><path d="M561 296L580 268L594 288L603 276L621 296Z" stroke="var(--fg)"/><path d="M554 444H626M564 455H616" stroke="var(--khaki)" stroke-width="6"/></g>
+</svg>

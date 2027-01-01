@@ -1,0 +1,33 @@
+<svg class="flat" viewBox="0 0 680 640" role="img" aria-labelledby="tee-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="tee-t">Technical drawing of a T-shirt, front view, showing the neck rib, shoulder seam, print area, sleeve hem and bottom hem</title>
+  <g class="flat-line">
+    <path class="fill" d="M268 66C226 80 190 92 160 110L74 232L150 282L190 232V566H490V232L530 282L606 232L520 110C490 92 454 80 412 66C396 104 284 104 268 66Z"/>
+    <path d="M268 66C284 104 396 104 412 66"/>
+    <path d="M254 71C272 126 408 126 426 71"/>
+    <path d="M268 66C300 78 380 78 412 66"/>
+    <path d="M190 232C184 190 178 150 160 110M490 232C496 190 502 150 520 110"/>
+  </g>
+  <g class="flat-stitch">
+    <path d="M190 552H490M190 558H490"/>
+    <path d="M84 219L157 267M80 225L154 274M596 219L523 267M600 225L526 274"/>
+    <path d="M249 73C268 133 412 133 431 73"/>
+  </g>
+  <g class="flat-print"><rect x="250" y="186" width="180" height="210"/></g>
+  <g class="flat-call">
+    <g class="wide"><path d="M426 90H536"/><circle cx="414" cy="94" r="3.5"/></g>
+    <path d="M340 128V186M334 128H346M334 186H346"/>
+    <path d="M250 412H430M250 406V418M430 406V418"/>
+    <path d="M446 186V396M440 186H452M440 396H452"/>
+    <path d="M460 555L460 604H440"/><circle cx="460" cy="555" r="3.5"/>
+    <g class="wide"><path d="M118 244L118 330"/><circle cx="118" cy="244" r="3.5"/></g>
+  </g>
+  <g class="flat-text">
+    <text class="wide" x="544" y="95">1×1 rib collar</text>
+    <text x="352" y="162">8 cm</text>
+    <text x="340" y="436" text-anchor="middle">30 cm</text>
+    <text transform="translate(461 291) rotate(90)" text-anchor="middle">35 cm</text>
+    <text x="340" y="288" text-anchor="middle" class="big">Front print</text>
+    <text x="432" y="609" text-anchor="end">Twin-needle hem, 2 cm</text>
+    <text class="wide" x="60" y="350">Sleeve hem,</text><text class="wide" x="60" y="368">twin needle</text>
+  </g>
+</svg>

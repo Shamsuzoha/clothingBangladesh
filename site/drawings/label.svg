@@ -1,0 +1,22 @@
+<svg class="flat" viewBox="0 0 680 560" role="img" aria-labelledby="label-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="label-t">Drawing of a woven neck label, a care label and a hang tag, with what goes on each one</title>
+  <g class="flat-line">
+    <path class="fill" d="M70 110C130 190 270 190 330 110L372 124C316 232 84 232 28 124Z"/>
+    <path class="fill" d="M136 172H264V250H136Z"/>
+    <path class="fill" d="M150 318H250V500H150Z"/>
+    <path class="fill" d="M470 150L512 112H588L630 150V420H470Z"/>
+    <circle cx="550" cy="146" r="9"/>
+    <path d="M550 137C540 90 500 60 440 62C380 64 360 92 352 116"/>
+  </g>
+  <g class="flat-stitch"><path d="M142 178V244M258 178V244"/><path d="M42 131C98 222 302 222 358 131"/><path d="M156 325H244"/></g>
+  <g class="flat-rib"><path d="M164 426H236M164 440H236M164 454H220M164 468H236M490 352H610M490 366H580M506 384V408M511 384V408M518 384V408M522 384V408M530 384V408M537 384V408M541 384V408M549 384V408M556 384V408M560 384V408M568 384V408M575 384V408M580 384V408M588 384V408M594 384V408"/></g>
+  <g class="flat-line" stroke-width="2"><path d="M166 346l6 18h20l6-18M206 350h18v14h-18zM166 384l10 16h-20zM206 384l18 16M224 384l-18 16"/></g>
+  <g class="flat-call wide"><path d="M264 212H330V286H340"/><circle cx="264" cy="212" r="3.5"/><path d="M250 410H330V440H340"/><circle cx="250" cy="410" r="3.5"/><path d="M550 420V470"/><circle cx="550" cy="420" r="3.5"/></g>
+  <g class="flat-text">
+    <text x="200" y="220" text-anchor="middle" class="mid">YOUR NAME</text>
+    <text x="550" y="250" text-anchor="middle" class="big">YOUR</text><text x="550" y="274" text-anchor="middle" class="big">NAME</text>
+    <text class="wide" x="346" y="284">Woven label:</text><text class="wide" x="346" y="304">brand, size,</text><text class="wide" x="346" y="324">origin</text>
+    <text class="wide" x="346" y="438">Care label:</text><text class="wide" x="346" y="458">fibre, washing,</text><text class="wide" x="346" y="478">company</text>
+    <text class="wide" x="550" y="490" text-anchor="middle">Hang tag: price,</text><text class="wide" x="550" y="510" text-anchor="middle">barcode, story</text>
+  </g>
+</svg>

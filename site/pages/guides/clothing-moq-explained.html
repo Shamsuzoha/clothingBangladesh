@@ -1,0 +1,61 @@
+---
+title: Clothing MOQ explained, and how to get under it
+description: Why clothing factories set a minimum order quantity (MOQ), a calculator to work out the real minimum from the dye lot, and seven ways to order fewer pieces.
+h1: Clothing MOQ explained, and how to get under it
+lede: The minimum usually comes from the dye house, not the sewing line. Once you know that, you can work out your real minimum and lower it.
+crumb: MOQ explained
+type: guide
+scripts: calc.js
+theme: paper
+published: 2027-01-01
+updated: 2027-01-01
+---
+<p class="answer">MOQ means minimum order quantity: the fewest pieces a factory will make in one go. For clothing it’s normally counted per style and per colour, because fabric is dyed one colour at a time. Choose fabric that’s already in stock and the minimum can drop from hundreds of pieces to a few dozen.</p>
+
+<h2>Where the number comes from</h2>
+<ul>
+  <li><strong>Fabric.</strong> Mills dye in batches called lots. If you want your own colour, you buy the whole lot. This is usually the real limit.</li>
+  <li><strong>Setup.</strong> Cutting, threading a line of machines and teaching the team a new style takes the same time for 50 pieces as for 5,000.</li>
+  <li><strong>Print.</strong> Every colour in a screen print needs its own screen.</li>
+  <li><strong>Trims.</strong> Woven labels, zips and printed bags each have a minimum of their own.</li>
+</ul>
+
+<h2>Work out your real minimum</h2>
+<p>Ask the supplier one question: “What’s the mill’s minimum per colour, in kilos?” Then divide.</p>
+<form class="tool" id="lot">
+  <div class="form">
+    <div><label for="l-kg">Mill’s minimum per colour, kg</label><input id="l-kg" name="kg" type="number" inputmode="decimal" min="1" step="1" value="100"><p class="help">100 is only an example</p></div>
+    <div><label for="l-per">Fabric per piece, kg</label><input id="l-per" name="per" type="number" inputmode="decimal" min="0.01" step="0.01" value="0.26"><p class="help">0.26 suits a 160 gsm T-shirt</p></div>
+  </div>
+  <p class="out" id="lot-out" role="status">385 pieces in that colour</p>
+</form>
+<p>The T-shirt figure comes from a <a href="https://www.scirp.org/pdf/jtst_2023051515065850.pdf">published cost sheet</a>: 3.14 kg of 160 gsm jersey per dozen, cutting waste included. On the same pattern, 220 gsm works out at about 0.36 kg a shirt. For any other garment, weigh one that’s similar and add about a fifth for waste.</p>
+<p>Look what that does to a hoodie. It uses far more fabric per piece, so the same 100 kg lot makes fewer hoodies than T-shirts. In pieces, the minimum is lower. In money, it isn’t.</p>
+
+<h2>Per style, per colour or per size?</h2>
+<p>Always ask which one they mean, because “MOQ 150” can be three different orders:</p>
+<div class="table"><table>
+  <thead><tr><th scope="col">They mean</th><th scope="col">Two styles in three colours is</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">150 per order</th><td>150 pieces in total</td></tr>
+    <tr><th scope="row">150 per style</th><td>300 pieces</td></tr>
+    <tr><th scope="row">150 per style and colour</th><td>900 pieces</td></tr>
+  </tbody></table></div>
+<p>The third is the most common. Sizes rarely have a minimum of their own, because every size is cut from the same cloth.</p>
+
+<h2>Seven ways to order fewer</h2>
+<ol>
+  <li><strong>Use stock fabric.</strong> Ask what the mill or the market already has in black, white, grey or navy. This does more than the rest put together.</li>
+  <li><strong>Cut the colours first.</strong> One style in one colour is the smallest order there is.</li>
+  <li><strong>Share a fabric.</strong> A hoodie and joggers in one fleece and one colour count as one dye lot.</li>
+  <li><strong>Print the difference.</strong> Two designs on one blank look like two products and need one fabric.</li>
+  <li><strong>Simplify the trims.</strong> Use the factory’s standard zips, bags and drawcords on a first run.</li>
+  <li><strong>Offer to pay the surcharge.</strong> Many factories will run under their minimum if the price covers the setup. Compare that with the cost of stock you can’t sell.</li>
+  <li><strong>Go to a smaller factory.</strong> One with 50 to 200 machines can want the order that a big one turns away.</li>
+</ol>
+
+<h2>When a low minimum is a warning</h2>
+<p>A factory that offers any quantity, in any colour, at a bulk price isn’t doing you a favour. It may be printing on bought blanks, which is fine if they say so, or passing your order to someone else. Ask where the fabric comes from and why the price works.</p>
+
+<h2>What we can do</h2>
+<p>We place runs as small as a few dozen pieces, depending on the product and fabric, with partner factories that accept them. <a href="/contact/">Tell us what you’re making</a> and we’ll say what’s realistic. To see how quantity changes the price, read <a href="/guides/clothing-manufacturing-cost-bangladesh/">what clothing costs to make</a>.</p>

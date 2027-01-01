@@ -1,0 +1,20 @@
+<form class="form" data-quote action="https://formspree.io/f/myeyjedd" method="POST">
+  <div><label for="f-name">Name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+  <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+  <div><label for="f-product">What are you making?</label>
+    <select id="f-product" name="product">
+      <option data-for="t-shirts">T-shirts</option>
+      <option data-for="hoodies">Hoodies or sweatshirts</option>
+      <option data-for="private-label">A private label range</option>
+      <option data-for="merch">Merch for a drop</option>
+      <option data-for="something-else">Something else</option>
+    </select></div>
+  <div><label for="f-quantity">How many pieces?</label><input type="text" id="f-quantity" name="quantity" placeholder="e.g. 100, in 2 colours" required></div>
+  <div><label for="f-country">Delivery country <span class="opt">(optional)</span></label><input type="text" id="f-country" name="country" autocomplete="country-name"></div>
+  <div><label for="f-timeline">When do you need it? <span class="opt">(optional)</span></label><input type="text" id="f-timeline" name="timeline" placeholder="e.g. by 1 May, or no rush"></div>
+  <div class="full"><label for="f-details">Tell us about it</label><textarea id="f-details" name="details" placeholder="Fabric, print, colours, and links to anything similar" required></textarea></div>
+  <p class="trap" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input type="text" id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></p>
+  <input type="hidden" name="_subject" value="Quote request from clothingbangladesh.com"><input type="hidden" name="page" value="">
+  <div class="full"><button class="btn" type="submit">Send request</button><p class="help">We use your details to answer you, and nothing else. See our <a href="/privacy/">privacy page</a>.</p></div>
+  <p class="full status" role="status"></p>
+</form>
