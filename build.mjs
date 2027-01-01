@@ -12,6 +12,10 @@ const OUT = join(ROOT, 'public');
 const URL_BASE = 'https://clothingbangladesh.com';
 const INDEXNOW_KEY = '2b20d6c88de636b6968dbf74631a2acd';
 const EMAIL = 'hello@clothingbangladesh.com';
+const WHATSAPP = { url: 'https://wa.me/8801340004420', shown: '+880 1340 004420' };
+const PHONE = WHATSAPP.shown.replace(/ /g, '');
+const OWNER = 'Shams Uz Zoha Mohammod';
+const LICENCE = '<a class="nb" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'; // for the borrowed photos
 const SOCIAL = ['https://www.instagram.com/clothingbangladeshbd/', 'https://www.facebook.com/profile.php?id=61595048361001'];
 
 const NAV = [
@@ -59,14 +63,30 @@ const write = (path, body) => { mkdirSync(dirname(join(OUT, path)), { recursive:
 const data = JSON.parse(read('data.json'));
 data.checkedNice = niceDate(data.checked);
 for (const p of Object.values(data.products)) p.usTotal = +(p.us + data.us.extra).toFixed(1);
+const photos = JSON.parse(read('photos.json'));
+const values = { ...data, photos, whatsapp: WHATSAPP, owner: OWNER, licence: LICENCE };
+const assets = {};
 
 function fill(html, page) {
   html = html.replace(/\{\{> ([\w./-]+)\}\}/g, (_, file) => read(file).trim());
   return html.replace(/\{\{([\w.-]+)\}\}/g, (whole, key) => {
     if (key === 'updated') return niceDate(page.updated);
-    const value = key.split('.').reduce((o, k) => o?.[k], data);
+    const value = key.split('.').reduce((o, k) => o?.[k], values);
     if (value === undefined) problems.push(`${page.file}: unknown value ${whole}`);
     return value;
+  });
+}
+
+// <figure data-photo="name">Caption</figure> becomes the picture with its caption and credit.
+// Add data-size="wide" where it's shown larger than half the page, and data-credit="below"
+// where several photos share one credit line that you write yourself.
+function addPhotos(html, page) {
+  return html.replace(/<figure data-photo="([\w-]+)"( data-size="wide")?( data-credit="below")?>([\s\S]*?)<\/figure>/g, (_, name, wide, below, caption) => {
+    const p = photos[name];
+    const [small, large] = [640, 1200].map((w) => assets[`${name}-${w}.webp`]);
+    if (!p || !small || !large) { problems.push(`${page.file}: no photo called ${name} (it needs a line in photos.json and two files in site/photos/)`); return ''; }
+    const credit = [p.label, p.by && `Photo by <a href="${p.source}">${p.by}</a>, ${LICENCE}, cropped and made black and white.`].filter(Boolean).join(' ');
+    return `<figure class="photo"><img src="${large}" srcset="${small} 640w, ${large} 1200w" sizes="(max-width: 56rem) calc(100vw - 2.5rem), ${wide ? 49 : 30}rem" width="1200" height="800" loading="lazy" decoding="async" alt="${esc(p.alt)}"><figcaption>${caption.trim()}${credit && !below ? `<small>${credit}</small>` : ''}</figcaption></figure>`;
   });
 }
 
@@ -79,7 +99,7 @@ function load(file) {
   page.file = file;
   page.path = file === 'index.html' ? '/' : file === '404.html' ? '/404.html' : `/${file.replace(/(index)?\.html$/, '').replace(/\/$/, '')}/`;
   page.slug = page.path === '/' ? 'home' : page.path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
-  page.body = fill(body, page).replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slugify(text)}">${text}</h${n}>`);
+  page.body = addPhotos(fill(body, page), page).replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, n, text) => `<h${n} id="${slugify(text)}">${text}</h${n}>`);
   return page;
 }
 
@@ -88,11 +108,12 @@ function structuredData(page) {
   const org = { '@id': `${URL_BASE}/#organization` };
   const graph = [
     {
-      '@type': 'Organization', '@id': org['@id'], name: 'Clothing Bangladesh', url: `${URL_BASE}/`, email: EMAIL,
+      '@type': 'Organization', '@id': org['@id'], name: 'Clothing Bangladesh', url: `${URL_BASE}/`, email: EMAIL, telephone: PHONE,
       logo: `${URL_BASE}/Favicon/favicon-512.png`, sameAs: SOCIAL,
-      description: 'Garment sourcing and production partner in Dhaka for small brands and creators. Not a factory: orders are made by independently owned, vetted manufacturers in Bangladesh.',
+      description: 'Garment sourcing and production partner in Dhaka for small brands and creators, with orders from 50 pieces. Not a factory: orders are made by independently owned, vetted manufacturers in Bangladesh.',
       address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
-      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, telephone: PHONE, url: WHATSAPP.url },
+      employee: { '@type': 'Person', '@id': `${URL_BASE}/about/#owner`, name: OWNER, url: `${URL_BASE}/about/`, worksFor: org },
     },
     { '@type': 'WebSite', '@id': `${URL_BASE}/#website`, name: 'Clothing Bangladesh', alternateName: 'clothingbangladesh.com', url: `${URL_BASE}/`, publisher: org, inLanguage: 'en' },
   ];
@@ -135,7 +156,7 @@ function article(page) {
   </header>
   <nav class="toc" aria-label="On this page"><p>On this page</p><ol>${toc}</ol></nav>
   <article class="prose">${page.body}</article>
-</div>${read('partials/cta.html')}`;
+</div>${fill(read('partials/cta.html'), page)}`;
 }
 const crumbs = (page) => page.trail.length < 2 ? '' : `<nav class="crumbs" aria-label="Breadcrumb"><ol>${page.trail.map(([p, n], i, a) => `<li>${i === a.length - 1 ? `<span aria-current="page">${n}</span>` : `<a href="${p}">${n}</a>`}</li>`).join('')}</ol></nav>`;
 
@@ -186,7 +207,7 @@ ${main}
 <footer class="foot"><div class="wrap">
   <div class="foot-about"><a class="brand" href="/">${BRAND}</a>
     <p>Sourcing, sampling and production for clothing brands and merch drops, through vetted manufacturers in Bangladesh.</p>
-    <p><a href="mailto:${EMAIL}">${EMAIL}</a><br>Dhaka, Bangladesh</p>
+    <p><a href="mailto:${EMAIL}">${EMAIL}</a><br>WhatsApp <a class="nb" href="${WHATSAPP.url}">${WHATSAPP.shown}</a><br>Dhaka, Bangladesh</p>
     <p><a href="${SOCIAL[0]}" rel="me">Instagram</a> &nbsp; <a href="${SOCIAL[1]}" rel="me">Facebook</a></p></div>
   ${Object.entries(FOOTER).map(([h, links]) => `<nav aria-label="${h}"><h2>${h}</h2><ul>${links.map(([p, n]) => `<li><a href="${p}">${n}</a></li>`).join('')}</ul></nav>`).join('\n  ')}
   <p class="legal">© ${data.checked.slice(0, 4)} Clothing Bangladesh. We are a sourcing and production partner. We do not own or run factories: every order is made by an independently owned, vetted manufacturer in Bangladesh.</p>
@@ -223,6 +244,7 @@ function check(pages) {
       else if (hash && target && !target.html.includes(`id="${hash}"`) && !(path === '/contact/')) say(`link ${href} points to a missing section`);
     }
     for (const [img] of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(img)) say('has an image without alt text');
+    for (const [name, photo] of Object.entries(photos)) if (photo.source && html.includes(assets[`${name}-1200.webp`]) && !(html.includes(photo.source) && html.includes(LICENCE))) say(`shows the photo ${name} without its credit and licence`);
     if (!p.noindex && !existsSync(join(OUT, 'og', `${p.slug}.png`))) console.warn(`note: no share image yet for ${p.path} (og/${p.slug}.png)`);
   }
   for (const p of pages) {
@@ -236,7 +258,6 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, 'static'), OUT, { recursive: true });
 
-const assets = {};
 for (const dir of ['css', 'js']) {
   for (const file of readdirSync(join(SITE, dir))) {
     let text = read(`${dir}/${file}`).replace('__DATA__', () => JSON.stringify(data));
@@ -245,6 +266,12 @@ for (const dir of ['css', 'js']) {
     assets[file] = `/assets/${name}.${createHash('sha256').update(text).digest('hex').slice(0, 8)}.${ext}`;
     write(assets[file], text);
   }
+}
+
+for (const file of readdirSync(join(SITE, 'photos'))) {
+  const bytes = readFileSync(join(SITE, 'photos', file));
+  assets[file] = `/assets/${file.replace(/\.(\w+)$/, `.${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.$1`)}`;
+  write(assets[file], bytes);
 }
 
 const files = readdirSync(join(SITE, 'pages'), { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
