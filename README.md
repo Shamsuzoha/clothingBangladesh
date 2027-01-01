@@ -46,6 +46,10 @@ Copy a page in `site/pages/`, change the settings and the words, and link to it 
 
 That builds the site, runs it exactly as Cloudflare does, and rebuilds when a file changes. It needs Node 22 or newer.
 
+## Visitor numbers
+
+Cloudflare counts visits by itself. Look under Web Analytics in the Cloudflare dashboard. If you ever switch it off or add another tracker, update `site/pages/privacy.html` to match.
+
 ## Limits
 
 Cloudflare's free plan allows 100,000 page views a day through `worker.js`. Images, fonts and styles don't count. If the site ever gets near that, either move to the paid plan or remove `run_worker_first` from `wrangler.jsonc` and set up the two redirects (http to https, www to no www) in the Cloudflare dashboard instead.

@@ -6,7 +6,7 @@ const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  // cloudflareinsights.com is allowed so Cloudflare Web Analytics can be switched on later.
+  // Cloudflare adds its visitor counter (Web Analytics) to every page. cloudflareinsights.com lets it load.
   'Content-Security-Policy': [
     "default-src 'self'",
     "script-src 'self' https://static.cloudflareinsights.com",
