@@ -110,7 +110,7 @@ function structuredData(page) {
     {
       '@type': 'Organization', '@id': org['@id'], name: 'Clothing Bangladesh', url: `${URL_BASE}/`, email: EMAIL, telephone: PHONE,
       logo: `${URL_BASE}/Favicon/favicon-512.png`, sameAs: SOCIAL,
-      description: 'Garment sourcing and production partner in Dhaka for small brands and creators, with orders from 50 pieces. Not a factory: orders are made by independently owned, vetted manufacturers in Bangladesh.',
+      description: 'Garment sourcing and production partner in Dhaka for small brands and creators, with orders from 50 pieces per design. Not a factory: orders are made by independently owned, vetted manufacturers in Bangladesh.',
       address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: EMAIL, telephone: PHONE, url: WHATSAPP.url },
       employee: { '@type': 'Person', '@id': `${URL_BASE}/about/#owner`, name: OWNER, url: `${URL_BASE}/about/`, worksFor: org },
